@@ -8,6 +8,8 @@
 #ifndef INC_256SS_256_STRUCTURE_H
 #define INC_256SS_256_STRUCTURE_H
 
+int _max(int x, int y); // Возвращает максимальное значение из чисел x и у
+
 typedef struct
 {
     int current_count; // текущее количество элементов
@@ -16,28 +18,26 @@ typedef struct
     unsigned char *mas; // массив данных
 }number;
 
-number init();
+number init(); // инициализирует обьект структуры с пустым массивом и положительным negative
 
-int _max(int x, int y);
+number copy(number *value); // возвращает структуру идентичную данной
 
-number normalize(number *value);
+number int_to_number(int value); // возвращает структуру, в которой записано данное число в диапазоне int
 
-void print_number(number *value);
+number normalize(number *value); // возвращает number-обьект без незначащих нулей
 
-void _print(number *value);
+void add_element(number *object, unsigned char value); // добавляет char-элемент в конец массива структуры
 
-number minus(number *value1, number *value2);
+void reverse(number *value); // разворачивает число в данном обьекте
 
-number plus(number *value1, number *value2);
+void print_number(number *value); // печатает обьект с учетом знака
 
-number proizv(number *value1, number *value2);
+number minus(number *value1, number *value2); // вычитает одно число из другого, с учетом внутреннего знака данных на вход чисел, и возвращает результат типа number
 
-number proizv_to_digit(number *value1, int value2);
+number plus(number *value1, number *value2); // прибавляется одно число к другому, с учетом внутреннего знака данных на вход чисел, и возвращает результат типа number
 
-number copy(number *value);
+number proizv(number *value1, number *value2); // умножает одно число на другое и возвращает результат типа number
 
-void add_element(number *object, unsigned char value);
-
-number int_to_number(int value);
+number proizv_to_digit(number *value1, int value2); // умножает одно число на одну цифру и возвращает результат типа number
 
 #endif //INC_256SS_256_STRUCTURE_H

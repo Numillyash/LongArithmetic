@@ -5,34 +5,25 @@
 int main() {
     printf("Hello, World!\n");
 
-    number v1 = init();
-    add_element(&v1,0);
+    number v1 = init(); // инициализация обьекта структуры с пустым массивом
+    add_element(&v1,0); // добавление элемента происходит с ссылкой на элемент и в обратном порядке цифр
     add_element(&v1,1);
     add_element(&v1,0);
-    v1.negative = -1;
+    v1.negative = -1; // меняет значение переменной, отвечающей за отрицательное значение числа
+    reverse(&v1); // разворачивает число, позволяя добавлять цифры в прямом порядке
 
-    v1 = normalize(&v1);
-    print_number(&v1);
+    v1 = normalize(&v1); // нормализует число, удаляя незначащие нули
+    print_number(&v1); // печатает число в обычном десятичном виде включая знак в переменной negative
 
     number v2 = init();
     add_element(&v2,1);
     add_element(&v2,0);
     add_element(&v2,2);
     v2.negative = 1;
+    reverse(&v2);
 
     v2 = normalize(&v2);
     print_number(&v2);
-
-    number v_p = plus(&v2, &v1);
-
-    print_number(&v_p);
-
-    number v_m = minus(&v1, &v2);
-
-    print_number(&v_m);
-
-    number v_pr_d1 = proizv(&v1, &v2);
-    print_number(&v_pr_d1);
 
     printf("Test completed");
     return 0;

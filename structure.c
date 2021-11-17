@@ -37,12 +37,17 @@ number normalize(number *value) {
     return result;
 }
 
-void _print(number *value) {
-    if (value->negative == -1)
-        printf("-");
-    for (int i = value->current_count - 1; i >= 0; i--)
-        printf("%d", value->mas[i]);
-    printf("\n");
+void reverse(number *value)
+{
+    number prom = init();
+    for(int i = value->current_count-1; i >= 0; i--)
+    {
+        add_element(&prom,value->mas[i]);
+    }
+    for(int i = 0; i < prom.current_count; i++)
+    {
+        value->mas[i] = prom.mas[i];
+    }
 }
 
 void print_number(number *value) {
