@@ -16,14 +16,16 @@ int main() {
     print_number(&v1); // печатает число в обычном десятичном виде включая знак в переменной negative
 
     number v2 = init();
-    add_element(&v2,1);
-    add_element(&v2,0);
-    add_element(&v2,2);
+    add_element(&v2,4);
     v2.negative = 1;
     reverse(&v2);
 
     v2 = normalize(&v2);
     print_number(&v2);
+
+    number res = factorial(&v2);
+    res = normalize(&res);
+    print_number(&res);
 
     printf("Test completed");
     return 0;

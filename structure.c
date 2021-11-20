@@ -24,7 +24,7 @@ number copy(number *value) {
 number normalize(number *value) {
     number result = init();
     int end = value->current_count - 1;
-    for (int i = value->current_count - 1; i > 0; i--) {
+    for (int i = value->current_count - 1; i >= 0; i--) {
         end = i;
         if (value->mas[i] != 0) {
             break;
@@ -96,7 +96,7 @@ number plus(number *value1, number *value2) {
         return result;
     }
 
-    if ((value1->current_count) > (value2->current_count)) {
+    if ((value1->current_count) >= (value2->current_count)) {
         a = copy(value1);
         b = copy(value2);
     } else {
@@ -163,7 +163,7 @@ number minus(number *value1, number *value2) {
         return result;
     }
 
-    if ((value1->current_count) > (value2->current_count)) {
+    if ((value1->current_count) >= (value2->current_count)) {
         a = copy(value1);
         b = copy(value2);
     } else {
@@ -274,5 +274,42 @@ number int_to_number(int value) {
     }
     if (result.current_count == 0)
         add_element(&result, 0);
+    return result;
+}
+
+number degree(number *value1, number *value2)
+{
+    number result = init();
+    add_element(&result, 1);
+    number prom = init();
+    add_element(&prom, 1);
+    number iter = copy(value2);
+
+    while(!(iter.current_count == 1 && iter.mas[0]==0))
+    {
+        iter = minus(&iter,&prom);
+        normalize(&iter);
+        result = proizv(&result, value1);
+    }
+    return result;
+}
+
+number factorial(number *value)
+{
+    number result = init();
+    add_element(&result, 1);
+    number prom = init();
+    add_element(&prom, 1);
+    number prom2 = init();
+    add_element(&prom2, 0);
+    number iter = copy(value);
+
+    while(!(iter.current_count == 1 && iter.mas[0]==0))
+    {
+        iter = minus(&iter,&prom);
+        prom2 = plus(&prom2,&prom);
+        normalize(&iter);
+        result = proizv(&result, &prom2);
+    }
     return result;
 }

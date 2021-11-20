@@ -40,4 +40,8 @@ number proizv(number *value1, number *value2); // умножает одно чи
 
 number proizv_to_digit(number *value1, int value2); // умножает одно число на одну цифру и возвращает результат типа number
 
+number degree(number *value1, number *value2); // возводит число в степень
+
+number factorial(number *value); // возвращает факториал числа
+
 #endif //INC_256SS_256_STRUCTURE_H
